@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client API Product</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+<h2>Product API Client</h2>
+
+<!-- GET -->
+<button onclick="getProducts()">Get Products</button>
+<pre id="output"></pre>
+
+<hr>
+
+<!-- POST -->
+<h3>Tambah Product</h3>
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="description" placeholder="Description">
+<input type="number" id="price" placeholder="Price">
+<button onclick="addProduct()">Tambah</button>
+
+<hr>
+
+<!-- UPDATE -->
+<h3>Update Product</h3>
+<input type="number" id="id_update" placeholder="ID">
+<input type="text" id="name_update" placeholder="Name">
+<input type="number" id="price_update" placeholder="Price">
+<button onclick="updateProduct()">Update</button>
+
+<script>
+const API = "http://127.0.0.1:8000/api/products";
+
+// GET
+function getProducts() {
+    axios.get(API)
+        .then(res => {
+            document.getElementById("output").innerText = JSON.stringify(res.data, null, 2);
+        })
+        .catch(err => console.log(err));
+}
+
+// POST
+function addProduct() {
+    axios.post(API, {
+        name: document.getElementById("name").value,
+        description: document.getElementById("description").value,
+        price: document.getElementById("price").value
+    })
+    .then(res => alert("Berhasil tambah"))
+    .catch(err => alert("Error"));
+}
+
+// UPDATE
+function updateProduct() {
+    const id = document.getElementById("id_update").value;
+
+    axios.put(API + "/" + id, {
+        name: document.getElementById("name_update").value,
+        price: document.getElementById("price_update").value
+    })
+    .then(res => alert("Berhasil update"))
+    .catch(err => alert("Error"));
+}
+</script>
+
+</body>
+</html>
